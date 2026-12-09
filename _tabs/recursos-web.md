@@ -84,3 +84,5 @@ order: 6
 [🔭 **Satellites online** - Ver satélites sin necesidad de telescopio](https://james.darpinian.com/satellites/){:target="_blank"}
 
 [⛽ **Mapa de precios de gasolina en España**](https://especiales.datadista.com/interactivos/mapa-gasolineras-baratas-espana/){:target="_blank"}
+
+[**Configurador/flasheador de ESC Online**](https://esc-configurator.com/){:target="_blank"}
