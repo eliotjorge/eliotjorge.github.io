@@ -13,6 +13,7 @@ gem 'jekyll', '~> 4.3'
 gem 'base64'
 gem 'logger'
 gem 'jekyll-sitemap'
+gem "bigdecimal"
 
 group :test do
   gem "html-proofer", "~> 4.4"
