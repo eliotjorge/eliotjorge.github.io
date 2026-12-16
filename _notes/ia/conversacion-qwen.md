@@ -4,6 +4,7 @@ date: 2026-12-16
 layout: note
 notebook: IA
 resumen: "Conversación Qwen, para qué sirve, ejemplo de programa de IA con Python y ejecución en local con Ollama"
+color: "--cuaderno-marron"
 toc: true
 ---
 
