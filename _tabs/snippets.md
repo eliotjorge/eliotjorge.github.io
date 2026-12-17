@@ -298,6 +298,66 @@ image= "https://github.com/user-attachments/assets/a8b21e73-3611-4413-ac91-f565b
 height="400"
 %}
 
+----
+
+## Ocultar menu de hamburguesas hasta que se haga scroll
+
+{% capture ocultar-menu-flotante_html %}
+
+<span style='font-size:100px;'>&#9776;</span>
+<p>I will display &#9776;</p>
+<p>I will display &#x2630;</p>
+
+{% endcapture %}
+
+{% capture ocultar-menu-flotante_css %}
+
+.contenedor {
+    height: 1000px;
+    background-color: grey;
+}
+
+.header-hide-before-scroll {
+    position: fixed;
+    top: 20px;
+    left: 0;
+    transform: translateX(-90px);
+    transition: transform 800ms ease;
+}
+
+.scroll-header {
+    transform: translateX(0);
+}
+
+{% endcapture %}
+
+{% capture ocultar-menu-flotante_javascript %}
+
+/*Ocultar hamburguesa flotante izquierda*/
+    jQuery(document).ready(function() {
+        jQuery(window).scroll(function() {
+            var scroll = jQuery(window).scrollTop();
+            if (scroll >= 100) {
+                jQuery(".header-hide-before-scroll").addClass("scroll-header");
+            } else {
+                jQuery(".header-hide-before-scroll").removeClass("scroll-header");
+            }
+        });
+    });
+
+{% endcapture %}
+
+{% include playground.html
+id="ocultar-menu-flotante"
+html=ocultar-menu-flotante_html
+css=ocultar-menu-flotante_css
+javascript=ocultar-menu-flotante_javascript
+height="500"
+%}
+
+
+----
+
 ## Playground 2
 
 {% include playground.html
