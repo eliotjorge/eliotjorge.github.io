@@ -304,9 +304,13 @@ height="400"
 
 {% capture ocultar-menu-flotante_html %}
 
-<span style='font-size:100px;'>&#9776;</span>
-<p>I will display &#9776;</p>
-<p>I will display &#x2630;</p>
+<div class="contenedor">
+    <div class="header-hide-before-scroll">
+        <span style="padding:5px 10px; font-size:40px; background:white; border:2px solid black; border-radius:80px;">
+            &#9776;
+        </span>
+    </div>
+</div>
 
 {% endcapture %}
 
@@ -333,17 +337,19 @@ height="400"
 
 {% capture ocultar-menu-flotante_javascript %}
 
-/*Ocultar hamburguesa flotante izquierda*/
-    jQuery(document).ready(function() {
-        jQuery(window).scroll(function() {
-            var scroll = jQuery(window).scrollTop();
-            if (scroll >= 100) {
-                jQuery(".header-hide-before-scroll").addClass("scroll-header");
-            } else {
-                jQuery(".header-hide-before-scroll").removeClass("scroll-header");
-            }
-        });
+jQuery(document).ready(function() {
+
+    jQuery(window).scroll(function() {
+        var scroll = jQuery(window).scrollTop();
+
+        if (scroll >= 100) {
+            jQuery(".header-hide-before-scroll").addClass("scroll-header");
+        } else {
+            jQuery(".header-hide-before-scroll").removeClass("scroll-header");
+        }
     });
+
+});
 
 {% endcapture %}
 
