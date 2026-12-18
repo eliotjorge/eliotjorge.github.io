@@ -324,7 +324,7 @@ height="400"
 .header-hide-before-scroll {
     position: fixed;
     top: 20px;
-    left: 0;
+    left: 20px;
     transform: translateX(-90px);
     transition: transform 800ms ease;
 }
