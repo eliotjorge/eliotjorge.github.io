@@ -337,15 +337,23 @@ height="400"
 
 {% capture ocultar-menu-flotante_javascript %}
 
-    jQuery(window).scroll(function() {
-        var scroll = jQuery(window).scrollTop();
+   document.addEventListener('DOMContentLoaded', function() {
+
+    const menu = document.querySelector('.header-hide-before-scroll');
+
+    if (!menu) return;
+
+    window.addEventListener('scroll', function() {
+        const scroll = window.scrollY;
 
         if (scroll >= 100) {
-            jQuery(".header-hide-before-scroll").addClass("scroll-header");
+            menu.classList.add('scroll-header');
         } else {
-            jQuery(".header-hide-before-scroll").removeClass("scroll-header");
+            menu.classList.remove('scroll-header');
         }
-    });
+    }, { passive: true });
+
+});
 
 {% endcapture %}
 
