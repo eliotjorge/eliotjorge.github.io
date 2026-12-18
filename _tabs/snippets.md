@@ -337,8 +337,6 @@ height="400"
 
 {% capture ocultar-menu-flotante_javascript %}
 
-jQuery(document).ready(function() {
-
     jQuery(window).scroll(function() {
         var scroll = jQuery(window).scrollTop();
 
@@ -348,8 +346,6 @@ jQuery(document).ready(function() {
             jQuery(".header-hide-before-scroll").removeClass("scroll-header");
         }
     });
-
-});
 
 {% endcapture %}
 
