@@ -26,15 +26,15 @@ Ejemplos de uso habituales
 
 ---
 
-# Un equipo de desarrollo con 4 agentes de IA"
+## Un equipo de desarrollo con 4 agentes de IA"
 
 > Apuntes a partir de [este short de YouTube](https://www.youtube.com/shorts/gsH0_0gB4IY). Los modelos están actualizados respecto al vídeo.
 
-## La idea
+### La idea
 
 Se pueden coordinar cuatro agentes especializados para que funcionen como un equipo de desarrollo y saquen adelante funcionalidades sin supervisión continua, por ejemplo mientras duermes.
 
-## Los cuatro agentes
+### Los cuatro agentes
 
 | Agente | Qué hace | Modelo |
 |---|---|---|
@@ -47,14 +47,16 @@ Se pueden coordinar cuatro agentes especializados para que funcionen como un equ
 
 Según el vídeo, el revisor es la pieza más importante del sistema.
 
-## Cómo se comunican
+<img width="800" alt="flujo-agentes" src="https://github.com/user-attachments/assets/2f21be68-a3f1-4201-9176-920145fa7ea9" />
+
+### Cómo se comunican
 
 Cada agente escribe en una carpeta compartida, `.pipeline/`, y el siguiente lee de ella. Así cada uno tiene el contexto del anterior.
 
 - El planificador genera `.pipeline/specs.md`, que lee el programador.
 - El programador deja constancia en `.pipeline/changes.md`, que leen los siguientes.
 
-## Orquestación con un solo comando
+### Orquestación con un solo comando
 
 Se crea un único comando *slash* (`/comando`) que encadena a los cuatro:
 
@@ -64,14 +66,14 @@ petición → planificador → programador → tester → revisor
 
 Ejemplo de petición: «añade un límite de peticiones (*rate limiting*) al endpoint de inicio de sesión».
 
-## Conceptos clave
+### Conceptos clave
 
 - **Especialización:** cada agente tiene una única responsabilidad.
 - **Contexto mediante archivos:** el traspaso de información queda escrito y se puede revisar.
 - **Modelo según la tarea:** el caro para planificar, el barato para ejecutar.
 - **Permisos mínimos:** quien revisa no modifica.
 
-## Mejoras sobre la propuesta del vídeo
+### Mejoras sobre la propuesta del vídeo
 
 1. **Ejecutar las pruebas**, no solo escribirlas, y guardar el resultado en `.pipeline/tests.md`.
 2. **Cerrar el bucle:** si el revisor rechaza, se vuelve al programador, como máximo dos veces.
@@ -82,7 +84,7 @@ Ejemplo de petición: «añade un límite de peticiones (*rate limiting*) al end
 
 Con la aprobación del plan, el sistema deja de ser totalmente desatendido: te espera antes de programar.
 
-## Ejemplo en Claude Code
+### Ejemplo en Claude Code
 
 Los alias `opus` y `sonnet` evitan fijar una versión concreta del modelo.
 
@@ -160,7 +162,9 @@ Uso: `/feature añade un límite de peticiones al inicio de sesión`
 
 Documentación: [subagentes](https://code.claude.com/docs/en/sub-agents) y [comandos](https://docs.claude.com/en/docs/claude-code/slash-commands).
 
-## ¿Dónde se ejecutan y dónde «viven» los agentes?
+### ¿Dónde se ejecutan y dónde «viven» los agentes?
+
+<img width="800" alt="donde-viven" src="https://github.com/user-attachments/assets/d1c9c233-0a87-4dda-b7d6-ab7c8a28823d" />
 
 Los agentes no son programas que estén siempre encendidos. **Cada uno es un archivo de texto** con sus instrucciones. Claude Code lo invoca, trabaja en un contexto propio, devuelve el resultado y termina.
 
@@ -177,7 +181,7 @@ mi-proyecto/
 - **Los modelos** corren en los servidores de Anthropic y reciben las instrucciones y las partes del código que necesitan.
 - **Git:** conviene guardar `.claude/` en el repositorio y añadir `.pipeline/` al `.gitignore`.
 
-### ¿Hace falta un ordenador dedicado?
+#### ¿Hace falta un ordenador dedicado?
 
 No. Sirve tu ordenador de siempre. Para tareas largas tiene que seguir encendido, sin suspenderse y con internet, y el agente puede quedarse parado si necesita un permiso.
 
