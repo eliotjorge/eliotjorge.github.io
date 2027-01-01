@@ -119,15 +119,7 @@ Una instancia tiene recursos como:
 
 Por ejemplo, conceptualmente:
 
-```text
-EC2
-│
-├── CPU
-├── RAM
-├── Red
-└── EBS
-     └── Disco
-```
+<img width="800" alt="01-ec2-componentes" src="https://github.com/user-attachments/assets/3d0c0d6b-80cf-4de9-a58b-8034edd62f58" />
 
 Y esto nos lleva al siguiente servicio.
 
@@ -145,21 +137,7 @@ Si EC2 es el ordenador, EBS sería su SSD.
 
 Por ejemplo:
 
-```text
-        EC2
-   ┌─────────────┐
-   │ Ubuntu      │
-   │ Nginx       │
-   │ Node.js     │
-   │ Aplicación  │
-   └──────┬──────┘
-          │
-          ▼
-      ┌───────┐
-      │  EBS  │
-      │  SSD  │
-      └───────┘
-```
+<img width="800" alt="02-ec2-ebs" src="https://github.com/user-attachments/assets/ff300af7-c1dd-4e38-8969-9f5dd59cd74f" />
 
 Aquí hay una distinción importante.
 
@@ -198,33 +176,7 @@ S3 utiliza **almacenamiento de objetos**, mientras que EBS proporciona **almacen
 
 Una manera sencilla de visualizarlo es esta:
 
-### EBS
-
-Es como un disco conectado a un ordenador.
-
-```text
-EC2
- │
- └── EBS
-      ├── archivo.txt
-      ├── imagen.jpg
-      ├── aplicación
-      └── sistema operativo
-```
-
-### S3
-
-Es como un gigantesco almacén de objetos accesible mediante servicios web.
-
-```text
-S3
-│
-├── imagen.jpg
-├── video.mp4
-├── backup.zip
-├── documento.pdf
-└── datos.json
-```
+<img width="800" alt="03-ebs-vs-s3" src="https://github.com/user-attachments/assets/16ac4641-b2ef-4f4f-9b0c-95e9f3e7f2c8" />
 
 No necesito crear una máquina virtual para utilizar S3.
 
@@ -261,19 +213,7 @@ No la necesito.
 
 Puedo almacenar los archivos en S3.
 
-```text
-                 INTERNET
-                     │
-                     ▼
-              ┌─────────────┐
-              │     S3      │
-              │             │
-              │ index.html  │
-              │ style.css   │
-              │ script.js   │
-              │ logo.png    │
-              └─────────────┘
-```
+<img width="882" height="906" alt="04-s3-web-estatica" src="https://github.com/user-attachments/assets/c2db1fb9-10cd-4626-bad1-77233acc48ab" />
 
 Esto es especialmente interesante para páginas como:
 
@@ -315,21 +255,7 @@ Puedes combinar servicios.
 
 Por ejemplo:
 
-```text
-                    INTERNET
-                       │
-                       ▼
-                ┌────────────┐
-                │ CloudFront │
-                │    CDN     │
-                └─────┬──────┘
-                      │
-                      ▼
-                 ┌─────────┐
-                 │   S3    │
-                 │ Website │
-                 └─────────┘
-```
+<img width="764" height="1026" alt="05-s3-cloudfront" src="https://github.com/user-attachments/assets/fafb153b-4cfe-4575-a4da-2c5c575d85a9" />
 
 **S3** almacena los archivos.
 
@@ -384,20 +310,7 @@ La idea importante es que **no necesito administrar yo mismo todo el servidor de
 
 Por ejemplo, podría tener:
 
-```text
-        Aplicación
-             │
-             ▼
-           EC2
-             │
-             │ SQL
-             ▼
-           RDS
-             │
-        ┌────┴────┐
-        │ MySQL   │
-        └─────────┘
-```
+<img width="888" height="974" alt="06-rds" src="https://github.com/user-attachments/assets/51dc6712-4346-447b-a1ff-0dab96d6ba02" />
 
 Mi aplicación se conecta a RDS y trabaja con la base de datos.
 
@@ -421,46 +334,13 @@ WordPress necesita principalmente:
 
 Una arquitectura posible sería:
 
-```text
-                    INTERNET
-                       │
-                       ▼
-                    EC2
-              ┌────────────────┐
-              │ Linux          │
-              │ Nginx/Apache   │
-              │ PHP            │
-              │ WordPress      │
-              └───────┬────────┘
-                      │
-                      ▼
-                     RDS
-                 ┌──────────┐
-                 │ MySQL    │
-                 │ WordPress│
-                 │ Database │
-                 └──────────┘
-```
+<img width="879" height="1234" alt="07-wordpress" src="https://github.com/user-attachments/assets/4b9f8ce0-66c0-49d7-beb3-f03ea25d320d" />
 
 Y podríamos añadir S3 y CloudFront dependiendo de cómo queramos gestionar determinados archivos y contenidos.
 
 Por ejemplo:
 
-```text
-                   INTERNET
-                       │
-                       ▼
-                 CloudFront
-                       │
-                       ▼
-                     EC2
-                 WordPress
-                       │
-             ┌─────────┴─────────┐
-             ▼                   ▼
-            RDS                  S3
-          MySQL              Archivos
-```
+<img width="900" alt="08-wordpress-cdn-s3" src="https://github.com/user-attachments/assets/921eab6f-ac2c-4392-9430-67b0282cb110" />
 
 Aquí ya se empieza a entender por qué AWS tiene tantos servicios.
 
@@ -484,16 +364,7 @@ EC2 es probablemente el servicio que estoy buscando.
 
 Puedo tener:
 
-```text
-EC2
-│
-├── Ubuntu
-├── Docker
-├── Nginx
-├── Node.js
-├── Python
-└── Mi aplicación
-```
+<img width="1920" alt="09-servidor-linux" src="https://github.com/user-attachments/assets/c002c750-0c62-4123-b8c9-0ded169f6160" />
 
 Y puedo administrarlo prácticamente como cualquier otro servidor Linux.
 
@@ -520,23 +391,7 @@ No necesito aprender veinte servicios de AWS para crear una máquina Linux.
 
 Esta es la asociación que me está resultando más útil para no perderme:
 
-```text
-EC2
-│
-└── "Necesito una máquina que ejecute cosas"
-
-EBS
-│
-└── "Necesito un disco para esa máquina"
-
-S3
-│
-└── "Necesito guardar archivos/objetos"
-
-RDS
-│
-└── "Necesito una base de datos relacional"
-```
+<img width="1080" alt="10-imagen-mental" src="https://github.com/user-attachments/assets/ee36cd7a-25c6-403b-8e79-66a8624f2156" />
 
 Y a partir de ahí puedo añadir más servicios según las necesidades.
 
@@ -622,27 +477,8 @@ Su objetivo principal es distribuir contenido a los usuarios desde una red de ub
 
 Podemos tener:
 
-```text
-                 Usuario 🇪🇸
-                     │
-                     ▼
-                CloudFront
-                     │
-                     ▼
-                    S3
-```
+<img width="1520" alt="12-cloudfront-delante" src="https://github.com/user-attachments/assets/0631c965-8ff2-4162-922b-4f2e8c2c363f" />
 
-O:
-
-```text
-                 Usuario
-                     │
-                     ▼
-                CloudFront
-                     │
-                     ▼
-                    EC2
-```
 
 Es decir, CloudFront puede trabajar delante de otros servicios.
 
@@ -664,15 +500,7 @@ Aquí aparece **Amazon Route 53**, el servicio de DNS de AWS.
 
 Podemos pensar:
 
-```text
-jorgerosa.dev
-      │
-      ▼
- Route 53
-      │
-      ▼
-CloudFront / EC2 / otros recursos
-```
+<img width="736" height="1026" alt="13-route53" src="https://github.com/user-attachments/assets/45ef8722-78ab-45df-90ae-55f228ad8a26" />
 
 DNS no es hosting.
 
@@ -694,17 +522,8 @@ IAM permite gestionar identidades y permisos.
 
 Por ejemplo:
 
-```text
-Usuario A
-   │
-   ├── Puede leer S3
-   └── No puede borrar EC2
+<img width="1189" height="745" alt="14-iam" src="https://github.com/user-attachments/assets/2a0c05c8-d0f1-412c-be8a-706bd5156d3b" />
 
-Usuario B
-   │
-   ├── Puede administrar EC2
-   └── Puede acceder a RDS
-```
 
 Esto puede parecer algo secundario cuando estamos empezando, pero en AWS los permisos son una parte fundamental.
 
@@ -725,19 +544,8 @@ no necesito necesariamente una máquina.
 
 Una arquitectura sencilla sería:
 
-```text
-              Internet
-                  │
-                  ▼
-             CloudFront
-                  │
-                  ▼
-                 S3
-                  │
-        ┌─────────┼─────────┐
-        │         │         │
-       HTML      CSS       JS
-```
+<img width="1140" height="1234" alt="15-web-sencilla" src="https://github.com/user-attachments/assets/4b7a4294-445b-4aab-b037-8c3d17003197" />
+
 
 ### ¿Necesito EC2?
 
@@ -804,46 +612,17 @@ Aquí la arquitectura empieza a crecer.
 
 Supongamos que tengo:
 
-```text
-Frontend
-    │
-    ▼
-Backend
-    │
-    ▼
-Database
-```
+<img width="1107" height="922" alt="16-app-basica" src="https://github.com/user-attachments/assets/e5c6d9cf-ceae-467c-a846-2fd5d5245646" />
+
 
 En AWS podría terminar con algo como:
 
-```text
-                 Internet
-                     │
-                     ▼
-                CloudFront
-                     │
-             ┌───────┴───────┐
-             ▼               ▼
-            S3              EC2
-         Frontend          Backend
-                              │
-                              ▼
-                             RDS
-                           Database
-```
+<img width="1020" height="1340" alt="17-app-en-aws" src="https://github.com/user-attachments/assets/338f7b37-bab2-4702-8a8c-7aad3d450c07" />
+
 
 Y si además necesito guardar imágenes:
 
-```text
-                             ┌─── S3
-                             │
-                             │ imágenes
-                             │
-Internet → CloudFront → EC2 ─┤
-                              │
-                              └─── RDS
-                                  Base de datos
-```
+<img width="1811" height="846" alt="18-app-con-imagenes" src="https://github.com/user-attachments/assets/2fe5b72c-a420-4223-9164-32f613038036" />
 
 Ya no estamos hablando de «un hosting».
 
@@ -863,21 +642,8 @@ De hecho, **es completamente normal combinar servicios**.
 
 Por ejemplo:
 
-```text
-              ┌─────────────┐
-              │ CloudFront  │
-              └──────┬──────┘
-                     │
-             ┌───────┴───────┐
-             ▼               ▼
-            S3              EC2
-        archivos          aplicación
-                              │
-                    ┌─────────┴─────────┐
-                    ▼                   ▼
-                   EBS                 RDS
-                  disco              database
-```
+<img width="1080" alt="19-servicios-combinados" src="https://github.com/user-attachments/assets/b448de99-c2f4-44b9-9db6-5e498ba632ef" />
+
 
 Cada servicio tiene una responsabilidad.
 
@@ -913,29 +679,7 @@ Me ofrece piezas independientes.
 
 En un hosting tradicional podría contratar:
 
-```text
-PLAN HOSTING
-│
-├── CPU
-├── RAM
-├── Disco
-├── Base de datos
-├── Email
-└── Panel
-```
-
-En AWS puedo construirlo de otra manera:
-
-```text
-EC2
-EBS
-RDS
-S3
-CloudFront
-Route 53
-IAM
-...
-```
+<img width="1080" alt="20-hosting-vs-aws" src="https://github.com/user-attachments/assets/106902a8-e203-4d7c-b1fb-248c6c1c2926" />
 
 Esto proporciona mucha más flexibilidad, pero también significa que tengo que entender qué estoy construyendo.
 
@@ -951,19 +695,8 @@ Por eso no tiene sentido utilizar EC2 para absolutamente todo.
 
 ### 1. «Quiero una web HTML + CSS»
 
-Pienso:
+<img width="1173" height="1208" alt="21-ejemplo-web-estatica" src="https://github.com/user-attachments/assets/3434ebd9-dc53-47d7-8ae6-0009e5e6a816" />
 
-```text
-¿Necesito ejecutar código en servidor?
-        │
-        └── No
-             │
-             ▼
-           S3
-             │
-             ▼
-        CloudFront
-```
 
 **S3 + CloudFront**
 
@@ -973,18 +706,7 @@ Pienso:
 
 Pienso:
 
-```text
-¿Necesito ejecutar PHP?
-        │
-        └── Sí
-             │
-             ▼
-            EC2
-             │
-             ├── EBS
-             │
-             └── RDS
-```
+<img width="980" height="1214" alt="22-ejemplo-wordpress" src="https://github.com/user-attachments/assets/6602f3a4-3009-48f1-a6fe-c26c47f79688" />
 
 Una arquitectura posible:
 
@@ -1000,15 +722,7 @@ y dependiendo de las necesidades:
 
 Pienso:
 
-```text
-Necesito un servidor
-        │
-        ▼
-       EC2
-        │
-        ▼
-       EBS
-```
+<img width="1080" alt="23-ejemplo-linux" src="https://github.com/user-attachments/assets/d726affe-2181-4b9d-ba29-a93eaa596b6b" />
 
 **EC2 + EBS**
 
@@ -1027,25 +741,7 @@ Después de darle unas cuantas vueltas, creo que una buena manera de empezar a e
 
 Me quedaría inicialmente con este mapa:
 
-```text
-                         AWS
-                          │
-        ┌─────────────────┼─────────────────┐
-        │                 │                 │
-     CÓMPUTO          ALMACENAMIENTO      DATOS
-        │                 │                 │
-       EC2             S3 / EBS            RDS
-        │
-     Lambda
-        │
-      ECS/EKS
-
-        ┌─────────────────┼─────────────────┐
-        │                 │                 │
-       RED               CDN            SEGURIDAD
-        │                 │                 │
-   Route 53          CloudFront            IAM
-```
+<img width="1080" alt="24-mapa-mental" src="https://github.com/user-attachments/assets/04a831c3-1141-4f0c-b439-eb0558165fb0" />
 
 No necesito conocer todos los servicios para empezar.
 
@@ -1079,45 +775,9 @@ En mi caso, creo que tiene más sentido aprender AWS **por arquitecturas y probl
 
 Por ejemplo:
 
-### Nivel 1 — Web estática
+<img width="1080" alt="25-niveles-aprendizaje" src="https://github.com/user-attachments/assets/fbb7e3d5-0b46-4012-a551-77178394e9f0" />
 
-```text
-S3
-  +
-CloudFront
-```
-
-### Nivel 2 — Servidor Linux
-
-```text
-EC2
-  +
-EBS
-```
-
-### Nivel 3 — Aplicación web
-
-```text
-EC2
-  +
-EBS
-  +
-RDS
-```
-
-### Nivel 4 — Aplicación web más completa
-
-```text
-Route 53
-     │
-CloudFront
-     │
- ┌───┴────┐
- │        │
-S3       EC2
-          │
-         RDS
-```
+<img width="998" height="1254" alt="26-nivel-4" src="https://github.com/user-attachments/assets/69e3d5af-d34a-4ffc-a1dd-84dd5ac528a1" />
 
 Y a partir de aquí ya aparecen conceptos como VPC, subredes, security groups, load balancers, Auto Scaling, IAM, Docker, ECS, Lambda...
 
